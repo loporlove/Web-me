@@ -1,85 +1,455 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn tập Hóa học 10 – Giữa kì I</title>
-<style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--blue:#315efb;--green:#16834a;--red:#c43d4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:linear-gradient(130deg,#14234b,#315efb);color:#fff;padding:28px 18px 24px}
-.wrap{max-width:900px;margin:auto;padding:0 14px}h1{font-size:clamp(24px,5vw,34px);margin:0 0 6px}header p{margin:0;color:#e1e8ff}
-main{padding:18px 0 50px}.toolbar{position:sticky;top:0;z-index:5;background:#f4f6fbf2;backdrop-filter:blur(8px);padding:10px 0}
-.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button,.filter{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
-.tools button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-.tools button:hover,.filter:hover{border-color:var(--blue)}
-.stats{margin:10px 0;color:var(--muted);font-size:14px}
-.section{font-size:20px;margin:24px 0 10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #17203308}
-.q h3{font-size:16px;margin:0 0 10px}.tag{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px}
-.opt{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid transparent;border-radius:9px;cursor:pointer}
-.opt:hover{background:#f5f7ff}.opt input{margin-top:5px;accent-color:var(--blue)}
-.q textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
-.result{margin-top:9px;padding:9px 11px;border-radius:9px;font-size:14px;display:none}
-.result.good{display:block;background:#eaf8ef;color:#12643a}.result.bad{display:block;background:#fff0f1;color:#a52c39}
-.explain{color:var(--muted);margin-top:4px}.pill{display:inline-block;background:#edf1ff;color:#2849c7;padding:3px 8px;border-radius:99px;font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
-@media(max-width:520px){.q{padding:13px}.tools button{flex:1}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổ 4 - 20 Nguyên Tố Hóa Học</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #020617;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .glass {
+      background: rgba(15, 23, 42, .9);
+      border: 1px solid #334155;
+      border-radius: 18px;
+    }
+    .member-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    button, label { transition: .2s; }
+    button:hover { filter: brightness(1.15); }
+    input:focus, textarea:focus {
+      outline: 2px solid #06b6d4;
+    }
+  </style>
 </head>
-<body>
-<header><div class="wrap"><h1>Ôn tập Hóa học 10</h1><p>Kiểm tra giữa kì I · Bài 1 đến Bài 5 · Làm bài và tự chấm</p></div></header>
-<main class="wrap">
-<div class="toolbar"><div class="tools">
-<button class="primary" onclick="grade()">Chấm bài</button><button onclick="showAll()">Hiện đáp án</button><button onclick="resetQuiz()">Làm lại</button>
-<button onclick="window.print()">In đề</button></div>
-<div class="stats" id="stats">Chọn đáp án hoặc nhập kết quả rồi nhấn “Chấm bài”.</div></div>
-<div id="quiz"></div>
+
+<body class="min-h-screen">
+
+<header class="text-center py-10 px-4">
+  <div class="text-5xl mb-4">⚛️</div>
+  <h1 class="text-3xl md:text-5xl font-black text-cyan-400">
+    TỔ 4 - THẾ GIỚI NGUYÊN TỐ
+  </h1>
+  <p class="text-slate-400 mt-3">
+    Khám phá 20 nguyên tố hóa học đầu tiên
+  </p>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 pb-12 space-y-6">
+
+  <section class="glass p-5 md:p-7">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h2 class="text-xl font-bold text-cyan-300">
+          👥 Danh sách thành viên
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">
+          11 thành viên - Tên và vai trò được khóa cố định
+        </p>
+      </div>
+
+      <span class="bg-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full text-sm font-bold">
+        11 THÀNH VIÊN
+      </span>
+    </div>
+
+    <div class="mt-6 space-y-2">
+      <label class="text-sm text-slate-300 font-bold">
+        Tên nhóm
+      </label>
+      <input id="teamName"
+        class="w-full bg-slate-900 rounded-lg p-3 text-white"
+        value="Tổ 4">
+    </div>
+
+    <div class="mt-4 space-y-2">
+      <label class="text-sm text-slate-300 font-bold">
+        Mô tả nhóm
+      </label>
+      <input id="teamSub"
+        class="w-full bg-slate-900 rounded-lg p-3 text-white"
+        value="Tổ 4 • 11 Thành viên (Z = 1 → 20)">
+    </div>
+
+    <div class="mt-6">
+      <h3 class="font-bold text-white mb-1">
+        Danh sách 11 thành viên Tổ 4
+      </h3>
+      <p class="text-xs text-slate-400 mb-4">
+        Bạn có thể thêm ảnh đại diện và chỉnh sửa ghi chú.
+        Tên và vai trò không thể thay đổi.
+      </p>
+
+      <div id="modalMembersList"
+        class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mt-6">
+      <button id="saveButton"
+        class="bg-cyan-600 px-5 py-3 rounded-xl font-bold">
+        💾 Lưu dữ liệu
+      </button>
+
+      <button id="resetButton"
+        class="bg-red-600 px-5 py-3 rounded-xl font-bold">
+        ↻ Khôi phục mặc định
+      </button>
+    </div>
+
+    <p id="status" class="text-sm text-emerald-400 mt-4"></p>
+  </section>
+
+  <section class="glass p-5 md:p-7">
+    <h2 class="text-xl font-bold text-cyan-300 mb-4">
+      🧪 20 nguyên tố hóa học đầu tiên
+    </h2>
+
+    <div id="elementsGrid"
+      class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+    </div>
+  </section>
+
+  <footer class="text-center text-slate-500 text-xs py-5">
+    © Tổ 4 - Dự án khám phá 20 nguyên tố hóa học
+  </footer>
+
 </main>
-<footer>Nội dung được biên soạn từ các trang tài liệu bạn gửi. Một số câu ở mép ảnh bị khuất nên không đưa vào.</footer>
+
 <script>
-const mc = [
-["1.1","Đối tượng nghiên cứu chủ yếu của Hóa học là gì?",["Sự chuyển động cơ học của các vật thể","Bản chất và sự biến đổi của chất","Các quy luật di truyền sinh học","Các hiện tượng địa chất và khí tượng"],1],
-["1.2","Ứng dụng nào KHÔNG thuộc lĩnh vực ứng dụng trực tiếp của Hóa học?",["Sản xuất phân bón và thuốc trừ sâu","Tổng hợp dược phẩm","Tính toán quỹ đạo chuyển động của vệ tinh","Sản xuất vật liệu bán dẫn và polymer"],2],
-["1.3","Quá trình nào sau đây là sự biến đổi hóa học?",["Nước đá tan thành nước lỏng","Hòa tan đường vào nước","Đinh sắt để lâu trong không khí bị gỉ sét","Cồn để trong lọ hở bị bay hơi"],2],
-["1.4","Phương pháp học tập Hóa học hiệu quả nhất là gì?",["Chỉ học thuộc lý thuyết trong sách","Kết hợp lý thuyết với thực hành thí nghiệm và quan sát","Học công thức giải nhanh mà không hiểu bản chất","Bỏ qua các hiện tượng thí nghiệm"],1],
-["2.1","Khi thí nghiệm có thể sinh ra khí độc (Cl₂, SO₂, NO₂), cần tiến hành ở đâu?",["Trong phòng kín không có quạt thông gió","Trong tủ hút hoặc nơi thoáng khí, có hệ thống hút khí","Ngay trước bàn giáo viên không che chắn","Trong phòng có bật điều hòa"],1],
-["2.2","Dụng cụ nào dùng để đo chính xác thể tích dung dịch xác định?",["Cốc thủy tinh có mỏ","Bình tam giác (Erlenmeyer)","Pipette hoặc buret","Ống nghiệm thủy tinh"],2],
-["2.3","Biển báo hình ngọn lửa trên nhãn hóa chất cảnh báo điều gì?",["Chất ăn mòn kim loại","Chất dễ cháy khi gặp nhiệt hoặc tia lửa","Chất gây hại môi trường thủy sinh","Chất độc sinh học cấp tính"],1],
-["2.4","Cách xử lý đúng khi acid hoặc kiềm bắn vào da là gì?",["Bôi dầu ăn hoặc mỡ lên vết thương","Rửa ngay dưới vòi nước chảy liên tục ít nhất 15 phút","Dùng khăn khô chà xát mạnh","Băng kín ngay vết thương"],1],
-["3.1","Hạt nhân của hầu hết nguyên tử được cấu tạo bởi những hạt nào?",["Proton và electron","Proton và neutron","Electron và neutron","Chỉ có electron"],1],
-["3.2","Hạt nào trong nguyên tử mang điện tích âm?",["Proton","Neutron","Electron","Hạt nhân"],2],
-["3.3","Trong nguyên tử trung hòa về điện, mối quan hệ nào đúng?",["Số proton = số neutron","Số proton = số electron","Số neutron = số electron","Số proton + số neutron = số electron"],1],
-["3.4","Hạt neutron có đặc điểm nào?",["Mang điện tích âm, nằm ở lớp vỏ","Mang điện tích dương, nằm ở hạt nhân","Không mang điện, nằm ở hạt nhân","Có khối lượng rất nhỏ như electron"],2],
-["4.1","Một đơn vị khối lượng nguyên tử (amu) bằng bao nhiêu?",["Khối lượng một nguyên tử hydrogen","1/12 khối lượng một nguyên tử carbon-12","Khối lượng một proton","1/16 khối lượng một nguyên tử oxygen-16"],1],
-["4.2","Khối lượng nguyên tử tập trung chủ yếu ở đâu?",["Toàn bộ thể tích nguyên tử","Lớp vỏ electron","Hạt nhân nguyên tử","Khoảng không gian giữa vỏ và hạt nhân"],2],
-["4.3","Kích thước hạt nhân so với kích thước nguyên tử như thế nào?",["Lớn hơn nguyên tử rất nhiều","Xấp xỉ bằng nguyên tử","Nhỏ hơn khoảng 10.000 đến 100.000 lần","Lớn gấp đôi lớp vỏ"],2],
-["4.4","Hạt nào có khối lượng nhỏ nhất và thường có thể bỏ qua khi tính khối lượng nguyên tử?",["Proton","Neutron","Electron","Hạt alpha"],2],
-["5.1","Số hiệu nguyên tử Z cho biết điều gì?",["Số proton trong hạt nhân","Số neutron trong hạt nhân","Tổng số hạt p, n, e","Số lớp electron"],0],
-["5.2","Công thức tính số khối A là gì?",["A = Z − N","A = Z + N","A = 2Z + N","A = Z + 2N"],1],
-["5.3","Nguyên tử Sodium có 11 proton và 12 neutron. Số khối là bao nhiêu?",["11","12","23","1"],2],
-["5.4","Nguyên tử Aluminium có Z = 13 và A = 27. Số neutron là bao nhiêu?",["13","14","27","40"],1],
-["6.1","Các nguyên tử thuộc cùng một nguyên tố hóa học có cùng đại lượng nào?",["Số khối A","Số neutron N","Số proton trong hạt nhân (Z)","Tổng số hạt p và n"],2],
-["6.2","Trong kí hiệu nguyên tử, hai đại lượng A và Z lần lượt là gì?",["Số khối và số hiệu nguyên tử","Số hiệu nguyên tử và số khối","Số neutron và số proton","Số electron và số neutron"],0],
-["6.3","Nguyên tử ³⁵₁₇Cl có số proton, neutron, electron lần lượt là gì?",["17, 35, 17","17, 18, 17","18, 17, 18","17, 17, 18"],1],
-["7.1","Các đồng vị của cùng một nguyên tố là những nguyên tử có đặc điểm nào?",["Cùng số neutron, khác proton","Cùng số proton, khác số neutron","Cùng số khối, khác proton","Cùng electron và cùng neutron"],1],
-["7.2","Ba đồng vị ¹H, ²H, ³H khác nhau ở đại lượng nào?",["Số proton trong hạt nhân","Số electron ở lớp vỏ","Số neutron trong hạt nhân","Tính chất hóa học cơ bản"],2],
-["7.3","Hầu hết nguyên tố hóa học trong tự nhiên là hỗn hợp của nhiều đồng vị với tỉ lệ phần trăm xác định. Nhận định này nói về điều gì?",["Nguyên tố khác nhau","Đồng vị với tỉ lệ phần trăm xác định","Phân tử khí hiếm","Hợp chất ion bền vững"],1],
-["8.1","Theo mô hình hiện đại, electron chuyển động quanh hạt nhân như thế nào?",["Theo quỹ đạo tròn cố định như hành tinh","Rất nhanh, không theo quỹ đạo xác định; tạo thành đám mây electron","Theo quỹ đạo elip cố định","Đứng yên tại các vị trí phân lớp"],1],
-["8.2","Orbital nguyên tử là vùng không gian quanh hạt nhân có xác suất tìm thấy electron khoảng bao nhiêu?",["50%","75%","90%","100%"],2],
-["8.3","Orbital nguyên tử s có dạng hình học nào?",["Hình số 8","Hình cầu","Hình tứ diện đều","Hình cánh hoa bốn cánh"],1],
-["8.4","Orbital nguyên tử p có dạng hình học nào?",["Hình cầu đối xứng","Hình số 8 định hướng theo ba trục tọa độ","Hình elip phẳng","Hình lục giác đều"],1],
-["9.1","Các electron thuộc cùng một lớp có mức năng lượng như thế nào?",["Hoàn toàn bằng nhau tuyệt đối","Gần bằng nhau","Khác nhau rất nhiều","Ngẫu nhiên, không xác định"],1],
-["9.2","Lớp electron thứ 3 (n = 3) có bao nhiêu phân lớp?",["1","2","3","4"],2],
-["9.3","Số orbital trong các phân lớp s, p, d, f lần lượt là bao nhiêu?",["1, 3, 5, 7","1, 2, 3, 4","2, 6, 10, 14","1, 4, 9, 16"],0],
-["9.4","Một orbital nguyên tử chứa tối đa bao nhiêu electron?",["1","2 electron spin ngược chiều","6","8"],1],
-["10.3","Số electron tối đa trong lớp thứ n được tính theo công thức nào?",["2n","n²","2n²","2n + 1"],2],
-["10.4","Lớp thứ 2 (n = 2) chứa tối đa bao nhiêu electron?",["2","4","8","18"],2],
-["11.1","Thứ tự mức năng lượng các phân lớp tăng dần đúng là gì?",["1s 2s 2p 3s 3p 3d 4s","1s 2s 2p 3s 3p 4s 3d","1s 2s 3s 4s 2p 3p","1s 2p 3d 4f 2s"],1],
-["11.2","Nguyên lí vững bền phát biểu điều gì?",["Electron chiếm các orbital có mức năng lượng từ thấp đến cao","Một AO chứa tối đa 2 electron spin song song","Electron độc thân luôn ít nhất","Electron ngoài cùng luôn có năng lượng thấp nhất"],0],
-["11.3","Cấu hình electron nào được viết đúng quy tắc?",["1s² 2s² 2p⁷","1s² 2s² 2p⁶ 3s¹","1s² 2s² 2p⁶ 3s² 3p⁷","1s² 2s² 2p⁶ 3s³"],1],
-["11.4","Quy tắc Hund cho biết electron trong phân lớp chưa bão hòa có xu hướng nào?",["Ghép đôi hết vào AO đầu tiên","Phân bố đều vào các AO để số electron độc thân cực đại và spin cùng chiều","Dồn hết vào AO năng lượng cao nhất","Phân bố tự do không phụ thuộc spin"],1],
-["12.1","Nguyên tử có 1, 2 hoặc 3 electron lớp ngoài cùng (trừ H, He, B) thường là nguyên tử của nguyên tố nào?",["Phi kim","Kim loại","Khí hiếm","Halogen"],1],
-["12.2","Nguyên tử có 5, 6 hoặc 7 electron lớp ngoài cùng thường là nguyên tử của nguyên tố nào?",["Kim loại kiềm","Kim loại kiềm thổ","Phi kim","Khí hiếm"],2],
+// ======================================
+// DANH SÁCH KHÓA CỐ ĐỊNH
+// ======================================
+
+const LOCKED_TEAM_ROSTER = [
+  {name:'TRẦN MINH TIẾN',role:'Tổ trưởng',defaultNote:'Điều phối chung & tổng hợp 20 nguyên tố'},
+  {name:'PHAN THỊ MAI LAN',role:'Thành viên',defaultNote:'Chu kỳ 1 & 2 (H, He, Li → Ne)'},
+  {name:'ĐINH THỊ ĐỖ QUYÊN',role:'Thành viên',defaultNote:'Chu kỳ 2 & 3 (B → Mg)'},
+  {name:'ĐÀO TRUNG KIÊN',role:'Thành viên',defaultNote:'Chu kỳ 3 & 4 (Al → Ca)'},
+  {name:'NGUYỄN THỊ HOÀNG ANH',role:'Thành viên',defaultNote:'Cấu hình electron & số oxi hóa'},
+  {name:'NGUYỄN THỊ BÍCH NGỌC',role:'Thành viên',defaultNote:'Mô hình quỹ đạo lớp K, L, M, N'},
+  {name:'VŨ ĐÌNH ĐẠI',role:'Thành viên',defaultNote:'Ứng dụng thực tế & đời sống'},
+  {name:'LÊ TUẤN THẮNG',role:'Thành viên',defaultNote:'Video YouTube Trailer & hình ảnh'},
+  {name:'NGUYỄN CHÂN NHƯ',role:'Thành viên',defaultNote:'Biên tập nội dung & ghi nhớ nhanh'},
+  {name:'ĐỖ THÚY AN',role:'Thành viên',defaultNote:'Bộ câu hỏi Mini Quiz 20 nguyên tố'},
+  {name:'TRẦN THỊ NGỌC PHƯƠNG',role:'Thành viên',defaultNote:'Kiểm tra dữ liệu & thuyết trình'}
+];
+
+const STORAGE_KEY = 'to4_20_elements_locked_roster_v1';
+
+const defaultTeamState = {
+  teamName:'Tổ 4',
+  teamSub:'Tổ 4 • 11 Thành viên (Z = 1 → 20)',
+  members:LOCKED_TEAM_ROSTER.map(m=>({
+    name:m.name,
+    role:m.role,
+    note:m.defaultNote,
+    photo:''
+  }))
+};
+
+function cloneDefaults(){
+  return JSON.parse(JSON.stringify(defaultTeamState));
+}
+
+function enforceLockedMembers(raw){
+  return LOCKED_TEAM_ROSTER.map((item,index)=>{
+    const saved=Array.isArray(raw)?raw[index]||{}:{};
+    return {
+      name:item.name,
+      role:item.role,
+      note:typeof saved.note==='string' && saved.note.trim()
+        ? saved.note.trim()
+        : item.defaultNote,
+      photo:typeof saved.photo==='string' &&
+        saved.photo.startsWith('data:image/')
+        ? saved.photo : ''
+    };
+  });
+}
+
+function loadTeamState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return cloneDefaults();
+
+    const parsed=JSON.parse(raw);
+
+    return {
+      teamName:typeof parsed.teamName==='string'
+        ? parsed.teamName : 'Tổ 4',
+      teamSub:typeof parsed.teamSub==='string'
+        ? parsed.teamSub : defaultTeamState.teamSub,
+      members:enforceLockedMembers(parsed.members)
+    };
+  }catch(error){
+    console.error(error);
+    return cloneDefaults();
+  }
+}
+
+let teamState=loadTeamState();
+
+// ======================================
+// LƯU DỮ LIỆU
+// ======================================
+
+function saveTeamState(){
+  try{
+    teamState.teamName=document.getElementById('teamName').value.trim()||'Tổ 4';
+    teamState.teamSub=document.getElementById('teamSub').value.trim()
+      ||defaultTeamState.teamSub;
+
+    teamState.members=enforceLockedMembers(teamState.members);
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(teamState));
+
+    showStatus('✓ Đã lưu dữ liệu thành công!');
+    return true;
+  }catch(error){
+    console.error(error);
+    showStatus('Không thể lưu. Dữ liệu có thể vượt quá dung lượng trình duyệt.',true);
+    return false;
+  }
+}
+
+function showStatus(message,error=false){
+  const status=document.getElementById('status');
+  status.textContent=message;
+  status.className='text-sm mt-4 '+(error?'text-red-400':'text-emerald-400');
+}
+
+// ======================================
+// CHỐNG CHÈN HTML
+// ======================================
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[c]);
+}
+
+// ======================================
+// HIỂN THỊ THÀNH VIÊN
+// ======================================
+
+function renderMembersList(){
+  const grid=document.getElementById('modalMembersList');
+  grid.innerHTML='';
+
+  teamState.members.forEach((member,index)=>{
+    const card=document.createElement('div');
+    card.className='member-card space-y-3';
+
+    const avatar=member.photo
+      ? `<img src="${member.photo}" class="w-16 h-16 rounded-full object-cover border-2 border-cyan-400" alt="Ảnh đại diện">`
+      : `<div class="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center text-2xl">👤</div>`;
+
+    card.innerHTML=`
+      <div class="flex items-center gap-3">
+        ${avatar}
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-sm text-white">
+            ${escapeHTML(member.name)}
+          </div>
+          <span class="text-xs text-cyan-400">
+            ${escapeHTML(member.role)}
+          </span>
+        </div>
+        <span class="text-xs text-slate-500">#${index+1}</span>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400">Ghi chú cá nhân</label>
+        <textarea
+          data-note="${index}"
+          maxlength="500"
+          rows="2"
+          class="w-full mt-1 bg-slate-950 rounded-lg p-2 text-sm"
+        >${escapeHTML(member.note)}</textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <label class="bg-cyan-700 px-3 py-2 rounded-lg text-xs font-bold cursor-pointer">
+          📷 Chọn ảnh
+          <input type="file" accept="image/*"
+            data-photo="${index}" class="hidden">
+        </label>
+
+        <button data-remove="${index}"
+          class="bg-red-900 px-3 py-2 rounded-lg text-xs">
+          Xóa ảnh
+        </button>
+
+        <button data-reset-note="${index}"
+          class="bg-slate-700 px-3 py-2 rounded-lg text-xs">
+          Đặt lại ghi chú
+        </button>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+// ======================================
+// XỬ LÝ SỰ KIỆN THÀNH VIÊN
+// ======================================
+
+const memberGrid=document.getElementById('modalMembersList');
+
+memberGrid.addEventListener('input',event=>{
+  if(event.target.dataset.note===undefined) return;
+
+  const index=Number(event.target.dataset.note);
+  teamState.members[index].note=event.target.value;
+  saveTeamState();
+});
+
+memberGrid.addEventListener('change',event=>{
+  const input=event.target;
+
+  if(input.dataset.photo===undefined) return;
+
+  const index=Number(input.dataset.photo);
+  const file=input.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')){
+    alert('Vui lòng chọn ảnh hợp lệ!');
+    input.value='';
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    alert('Ảnh phải nhỏ hơn 5MB!');
+    input.value='';
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    const oldPhoto=teamState.members[index].photo;
+    teamState.members[index].photo=reader.result;
+
+    if(saveTeamState()){
+      renderMembersList();
+    }else{
+      teamState.members[index].photo=oldPhoto;
+    }
+  };
+
+  reader.readAsDataURL(file);
+});
+
+memberGrid.addEventListener('click',event=>{
+  const remove=event.target.closest('[data-remove]');
+  const reset=event.target.closest('[data-reset-note]');
+
+  if(remove){
+    const index=Number(remove.dataset.remove);
+    teamState.members[index].photo='';
+    saveTeamState();
+    renderMembersList();
+  }
+
+  if(reset){
+    const index=Number(reset.dataset.resetNote);
+    teamState.members[index].note=
+      LOCKED_TEAM_ROSTER[index].defaultNote;
+    saveTeamState();
+    renderMembersList();
+  }
+});
+
+// ======================================
+// NÚT LƯU VÀ KHÔI PHỤC
+// ======================================
+
+document.getElementById('saveButton').addEventListener('click',()=>{
+  saveTeamState();
+});
+
+document.getElementById('resetButton').addEventListener('click',()=>{
+  if(!confirm('Bạn có chắc muốn khôi phục toàn bộ dữ liệu mặc định?')) return;
+
+  teamState=cloneDefaults();
+
+  document.getElementById('teamName').value=teamState.teamName;
+  document.getElementById('teamSub').value=teamState.teamSub;
+
+  saveTeamState();
+  renderMembersList();
+
+  showStatus('✓ Đã khôi phục dữ liệu mặc định!');
+});
+
+// ======================================
+// HIỂN THỊ THÔNG TIN NHÓM
+// ======================================
+
+document.getElementById('teamName').value=teamState.teamName;
+document.getElementById('teamSub').value=teamState.teamSub;
+
+document.getElementById('teamName').addEventListener('change',saveTeamState);
+document.getElementById('teamSub').addEventListener('change',saveTeamState);
+
+// ======================================
+// 20 NGUYÊN TỐ HÓA HỌC ĐẦU TIÊN
+// ======================================
+
+const elements=[
+  ['H','Hydrogen',1],['He','Helium',2],
+  ['Li','Lithium',3],['Be','Beryllium',4],
+  ['B','Boron',5],['C','Carbon',6],
+  ['N','Nitrogen',7],['O','Oxygen',8],
+  ['F','Fluorine',9],['Ne','Neon',10],
+  ['Na','Sodium',11],['Mg','Magnesium',12],
+  ['Al','Aluminium',13],['Si','Silicon',14],
+  ['P','Phosphorus',15],['S','Sulfur',16],
+  ['Cl','Chlorine',17],['Ar','Argon',18],
+  ['K','Potassium',19],['Ca','Calcium',20]
+];
+
+const elementsGrid=document.getElementById('elementsGrid');
+
+elements.forEach(([symbol,name,number])=>{
+  const item=document.createElement('div');
+  item.className='bg-slate-900 border border-cyan-900 rounded-xl p-4 text-center';
+
+  item.innerHTML=`
+    <div class="text-xs text-slate-500">${number}</div>
+    <div class="text-3xl font-black text-cyan-400 my-2">${symbol}</div>
+    <div class="text-sm font-bold">${name}</div>
+  `;
+
+  elementsGrid.appendChild(item);
+});
+
+// ======================================
+// KHỞI ĐỘNG
+// ======================================
+
+renderMembersList();
+
+</script>
+</body>
+</html>
+goài cùng thường là nguyên tử của nguyên tố nào?",["Kim loại kiềm","Kim loại kiềm thổ","Phi kim","Khí hiếm"],2],
 ["12.3","Nguyên tử có 8 electron lớp ngoài cùng (2 với He) thường thuộc loại nào?",["Kim loại hoạt động mạnh","Khí hiếm, bền vững về hóa học","Phi kim hoạt động mạnh","Nguyên tố phóng xạ"],1],
 ["12.4","Nguyên tố X có cấu hình 1s² 2s² 2p⁶ 3s² 3p⁴ thuộc loại nào?",["Kim loại","Phi kim","Khí hiếm","Kim loại chuyển tiếp"],1],
 ["13.1","Trong bảng tuần hoàn hiện đại, các nguyên tố được sắp xếp theo chiều tăng dần của đại lượng nào?",["Nguyên tử khối","Số khối A","Điện tích hạt nhân (số hiệu nguyên tử Z)","Bán kính nguyên tử"],2],
